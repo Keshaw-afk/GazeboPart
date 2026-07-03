@@ -1,0 +1,110 @@
+<?xml version="1.0" ?>
+<!--
+  ROBOT — cuboidal, blue, real tag36h11 AprilTag (id 0) on top, 3D lidar.
+
+  EDIT:
+    - Body size:     <box><size> under "chassis_collision"/"chassis_visual"
+                      (keep both in sync)
+    - Body color:    <ambient>/<diffuse> under "chassis_visual"
+    - Tag size/pos:  <box><size> and <pose> under "apriltag_visual"
+                      (must stay flush with the top face: z = body_height/2)
+    - Tag ID:        swap the file in materials/textures/ for a different
+                      tag36h11_XXXXX.png and update <albedo_map> below
+    - Lidar specs:   <lidar> block under sensor "lidar3d" (channels, range, fov)
+-->
+<sdf version="1.9">
+  <model name="robot_4">
+    <static>false</static>
+
+    <link name="base_link">
+
+      <inertial>
+        <mass>2.0</mass>
+        <inertia>
+          <ixx>0.0833</ixx><iyy>0.0833</iyy><izz>0.0833</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz>
+        </inertia>
+      </inertial>
+
+      <!-- ==== Robot body: cuboid, blue ==== -->
+      <!-- size = length(X) width(Y) height(Z), metres -->
+      <collision name="chassis_collision">
+        <geometry>
+          <box><size>0.50 0.50 0.50</size></box> <!-- <<< EDIT: body dimensions -->
+        </geometry>
+      </collision>
+      <visual name="chassis_visual">
+        <geometry>
+          <box><size>0.50 0.50 0.50</size></box> <!-- <<< EDIT: keep same as collision -->
+        </geometry>
+        <material>
+          <ambient>0.0 0.0 0.85 1</ambient>
+          <diffuse>0.0 0.0 0.85 1</diffuse>
+          <specular>0.2 0.2 0.3 1</specular>
+        </material>
+      </visual>
+
+      <!-- ==== Real tag36h11 AprilTag, flush on top face, for the overhead camera ==== -->
+      <visual name="apriltag_visual">
+        <pose>0 0 0.2505 0 0 0</pose> <!-- <<< EDIT: position on top face -->
+        <geometry>
+          <box><size>0.50 0.50 0.001</size></box> <!-- <<< EDIT: tag size (keep square) -->
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>materials/textures/tag_36h11_4.png</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+
+      <!-- ==== Lidar housing (small puck toward the rear so it doesn't cover the tag) ==== -->
+      <visual name="lidar_housing_visual">
+        <pose>0.10 0 0.275 0 0 0</pose>
+        <geometry>
+          <cylinder><radius>0.03</radius><length>0.05</length></cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1</ambient>
+          <diffuse>0.05 0.05 0.05 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- ==== 3D LIDAR sensor (multi-channel, e.g. Velodyne-style) ==== -->
+      <sensor name="lidar3d" type="gpu_lidar">
+        <pose>0.10 0 0.275 0 0 0</pose>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <!-- no <topic> set on purpose: Gazebo auto-scopes it by model name
+             (e.g. /model/robot_blue_2/link/base_link/sensor/lidar3d/scan/points)
+             so duplicating this model for more robots never collides -->
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>640</samples>          <!-- <<< EDIT: horizontal resolution -->
+              <resolution>1</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>16</samples>            <!-- <<< EDIT: number of channels/layers -->
+              <resolution>1</resolution>
+              <min_angle>-0.2618</min_angle>   <!-- -15 deg -->
+              <max_angle>0.2618</max_angle>    <!-- +15 deg -->
+            </vertical>
+          </scan>
+          <range>
+            <min>0.10</min>
+            <max>20.0</max>                    <!-- <<< EDIT: max sensing range -->
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+
+    </link>
+  </model>
+</sdf>
