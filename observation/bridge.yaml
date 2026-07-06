@@ -11,26 +11,26 @@
   gz_type_name: "gz.msgs.Image"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "robot_1/lidar/points"
-  gz_topic_name: "/world/arena_world/model/robot_1/link/base_link/sensor/lidar3d/scan/points"
-  ros_type_name: "sensor_msgs/msg/PointCloud2"
-  gz_type_name: "gz.msgs.PointCloudPacked"
+- ros_topic_name: "robot_1/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_1/link/base_link/sensor/lidar3d_robot_1/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "robot_2/lidar/points"
-  gz_topic_name: "/world/arena_world/model/robot_2/link/base_link/sensor/lidar3d/scan/points"
-  ros_type_name: "sensor_msgs/msg/PointCloud2"
-  gz_type_name: "gz.msgs.PointCloudPacked"
+- ros_topic_name: "robot_2/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_2/link/base_link/sensor/lidar3d_robot_2/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "robot_3/lidar/points"
-  gz_topic_name: "/world/arena_world/model/robot_3/link/base_link/sensor/lidar3d/scan/points"
-  ros_type_name: "sensor_msgs/msg/PointCloud2"
-  gz_type_name: "gz.msgs.PointCloudPacked"
+- ros_topic_name: "robot_3/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_3/link/base_link/sensor/lidar3d_robot_3/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "robot_4/lidar/points"
-  gz_topic_name: "/world/arena_world/model/robot_4/link/base_link/sensor/lidar3d/scan/points"
-  ros_type_name: "sensor_msgs/msg/PointCloud2"
-  gz_type_name: "gz.msgs.PointCloudPacked"
+- ros_topic_name: "robot_4/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_4/link/base_link/sensor/lidar3d_robot_4/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
   direction: GZ_TO_ROS
