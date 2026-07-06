@@ -112,5 +112,94 @@
       </sensor>
 
     </link>
+
+<!-- ===================== WHEELS & JOINTS ===================== -->
+      
+      <!-- Left Wheel -->
+    <link name="left_wheel">
+      <!-- Placed slightly forward (X=0.1) and outside the body (Y=0.28). Bottom of wheel is at Z=-0.35 -->
+      <pose>0.1 0.28 -0.25 -1.57079632679 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.1</radius><length>0.05</length></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.1</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>left_wheel</child>
+      <axis><xyz>0 0 1</xyz></axis> <!-- Z axis acts as axle due to the -90 deg roll -->
+    </joint>
+
+    <!-- Right Wheel -->
+    <link name="right_wheel">
+      <pose>0.1 -0.28 -0.25 -1.57079632679 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia><ixx>0.001</ixx><iyy>0.001</iyy><izz>0.001</izz></inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.1</radius><length>0.05</length></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.1</radius><length>0.05</length></cylinder></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>right_wheel</child>
+      <axis><xyz>0 0 1</xyz></axis>
+    </joint>
+
+    <!-- Rear Caster (Frictionless sphere to keep the robot balanced) -->
+    <link name="caster">
+      <!-- Placed at the back (X=-0.2). Bottom is also at Z=-0.35 -->
+      <pose>-0.2 0 -0.30 0 0 0</pose>
+      <collision name="collision">
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <surface>
+          <friction>
+            <ode><mu>0.0</mu><mu2>0.0</mu2></ode> <!-- Zero friction so it slides -->
+          </friction>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <material>
+          <ambient>0.5 0.5 0.5 1</ambient>
+        </material>
+      </visual>
+    </link>
+
+    <joint name="caster_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>caster</child>
+    </joint>
+
+    <!-- ===================== DIFFERENTIAL DRIVE PLUGIN ===================== -->
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.56</wheel_separation> <!-- Distance between wheels -->
+      <wheel_radius>0.1</wheel_radius>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>/model/robot_3/cmd_vel</topic>
+    </plugin>
+
   </model>
 </sdf>
