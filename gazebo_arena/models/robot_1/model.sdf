@@ -46,7 +46,7 @@
 
       <!-- ==== Real tag36h11 AprilTag, flush on top face, for the overhead camera ==== -->
       <visual name="apriltag_visual">
-        <pose>-0 0 0.2505 0 0 0</pose> <!-- <<< EDIT: position on top face -->
+        <pose>-0 0 0.2505 0 0 3.14159</pose> <!-- <<< EDIT: position on top face -->
         <geometry>
           <box><size>0.50 0.50 0.001</size></box> <!-- <<< EDIT: tag size (keep square) -->
         </geometry>

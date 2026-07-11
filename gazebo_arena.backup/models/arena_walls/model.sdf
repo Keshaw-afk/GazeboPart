@@ -1,0 +1,104 @@
+<?xml version="1.0" ?>
+<!--
+  ARENA WALLS — rectangular, black.
+
+  EDIT THESE FOUR NUMBERS to resize the arena. Everything below is derived
+  from them, so a resize is just changing this block:
+-->
+<!--
+  ARENA_LENGTH = 10   (X extent, metres)
+  ARENA_WIDTH  = 10   (Y extent, metres)
+  WALL_HEIGHT  = 1.0  (Z extent, metres)
+  WALL_THICK   = 0.1  (wall thickness, metres)
+
+  If you change ARENA_LENGTH/ARENA_WIDTH, update the <size> and <pose> of
+  EACH of the 4 links below to match (each wall's box size + its centering
+  pose is written out explicitly rather than via variables, since plain
+  SDF has no math/expressions).
+-->
+<sdf version="1.9">
+  <model name="arena_walls">
+    <static>true</static>
+
+    <!-- ==== North wall (+Y side) ==== -->
+    <link name="wall_north">
+      <pose>0 5 0.5 0 0 0</pose> <!-- <<< EDIT: y = ARENA_WIDTH/2, z = WALL_HEIGHT/2 -->
+      <collision name="collision">
+        <geometry>
+          <box><size>10.1 0.1 1.0</size></box> <!-- <<< EDIT: x = ARENA_LENGTH+WALL_THICK -->
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>10.1 0.1 1.0</size></box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ==== South wall (-Y side) ==== -->
+    <link name="wall_south">
+      <pose>0 -5 0.5 0 0 0</pose> <!-- <<< EDIT: y = -ARENA_WIDTH/2 -->
+      <collision name="collision">
+        <geometry>
+          <box><size>10.1 0.1 1.0</size></box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>10.1 0.1 1.0</size></box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ==== East wall (+X side) ==== -->
+    <link name="wall_east">
+      <pose>5 0 0.5 0 0 0</pose> <!-- <<< EDIT: x = ARENA_LENGTH/2 -->
+      <collision name="collision">
+        <geometry>
+          <box><size>0.1 10.1 1.0</size></box> <!-- <<< EDIT: y = ARENA_WIDTH+WALL_THICK -->
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.1 10.1 1.0</size></box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ==== West wall (-X side) ==== -->
+    <link name="wall_west">
+      <pose>-5 0 0.5 0 0 0</pose> <!-- <<< EDIT: x = -ARENA_LENGTH/2 -->
+      <collision name="collision">
+        <geometry>
+          <box><size>0.1 10.1 1.0</size></box>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <box><size>0.1 10.1 1.0</size></box>
+        </geometry>
+        <material>
+          <ambient>0.02 0.02 0.02 1</ambient>
+          <diffuse>0.02 0.02 0.02 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+    </link>
+
+  </model>
+</sdf>

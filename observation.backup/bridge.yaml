@@ -1,0 +1,60 @@
+# bridge.yaml 
+- ros_topic_name: "clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "top_camera/image"
+  gz_topic_name: "/world/arena_world/model/top_camera/link/camera_link/sensor/overhead_camera/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "robot_1/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_1/link/base_link/sensor/lidar3d_robot_1/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "robot_2/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_2/link/base_link/sensor/lidar3d_robot_2/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "robot_3/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_3/link/base_link/sensor/lidar3d_robot_3/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "robot_4/lidar/scan"
+  gz_topic_name: "/world/arena_world/model/robot_4/link/base_link/sensor/lidar3d_robot_4/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/arena/robot_1/cmd_vel"
+  gz_topic_name: "/model/robot_1/cmd_vel" 
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/arena/robot_2/cmd_vel"
+  gz_topic_name: "/model/robot_2/cmd_vel" 
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/arena/robot_3/cmd_vel"
+  gz_topic_name: "/model/robot_3/cmd_vel" 
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/arena/robot_4/cmd_vel"
+  gz_topic_name: "/model/robot_4/cmd_vel" 
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ

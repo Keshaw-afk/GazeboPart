@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<!--
+  TOP-DOWN OBSERVER CAMERA.
+
+  This model's own link sits at local-frame origin; the actual height above
+  the arena and the "look straight down" tilt are set on the <include><pose>
+  in worlds/arena_world.sdf (edit the z value there to raise/lower it).
+
+  If you want to change the field of view / resolution, edit <horizontal_fov>
+  and <width>/<height> below.
+-->
+<sdf version="1.9">
+  <model name="top_camera">
+    <static>true</static>
+    <link name="camera_link">
+
+      <!-- small visual housing so the camera is visible in the scene -->
+      <visual name="housing_visual">
+        <geometry>
+          <box><size>0.08 0.08 0.05</size></box>
+        </geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+
+      <sensor name="overhead_camera" type="camera">
+        <pose>0 0 0 0 0 0</pose>
+        <update_rate>15</update_rate>
+        <camera>
+          <horizontal_fov>1.35</horizontal_fov> <!-- <<< EDIT: widen/narrow FOV -->
+          <image>
+            <width>1280</width>
+            <height>1280</height>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>100</far>
+          </clip>
+        </camera>
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <!-- topic left auto-scoped by model name; only remove this comment
+             and add <topic>overhead_camera/image</topic> back if you keep
+             exactly one camera and want a fixed, predictable topic name -->
+
+
+      </sensor>
+
+    </link>
+  </model>
+</sdf>

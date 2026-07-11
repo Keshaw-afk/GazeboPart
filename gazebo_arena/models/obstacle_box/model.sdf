@@ -10,12 +10,12 @@
     <link name="link">
       <collision name="collision">
         <geometry>
-          <box><size>0.5 0.5 0.5</size></box> <!-- <<< EDIT: obstacle dimensions -->
+          <box><size>0.5 0.5 2</size></box> <!-- <<< EDIT: obstacle dimensions -->
         </geometry>
       </collision>
       <visual name="visual">
         <geometry>
-          <box><size>0.5 0.5 0.5</size></box> <!-- <<< EDIT: keep same as collision -->
+          <box><size>0.5 0.5 2</size></box> <!-- <<< EDIT: keep same as collision -->
         </geometry>
         <material>
           <ambient>0.85 0.35 0.0 1</ambient>
